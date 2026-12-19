@@ -1,3 +1,5 @@
 .claude
 .hallmark
 README.md
+.env*
+.vercel
