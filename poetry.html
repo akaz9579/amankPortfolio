@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poetry, Aman Kazi</title>
+<meta name="claude:search" content="A reading page of short poems, each opening with a banner image and a small icon the way a Notion page does. A list of poems leads to a reader with previous and next buttons. Dark, minimal, night-sky look. Poetry index, poem reader.">
+<meta name="description" content="Poems by Aman Kazi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..500;1,6..96,400&family=Onest:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<script>try { const k = localStorage.getItem('sky'); if (k === 'paper') document.documentElement.dataset.mode = k; } catch (e) {}</script>
+<style>
+/* Hallmark · page: poetry index for the night-sky portfolio · shares its tokens, nav and reader · signature: each poem opens with its banner and icon the way Notion shows them */
+/* critique: a quiet list, no sky; the poems and their pictures carry the page */
+/* waive 22 · same greyscale night palette as the home page, kept neutral so the poem pictures carry the colour */
+/* answered 26b · no control here is ever disabled */
+:root {
+  color-scheme: dark;
+  --color-bg: oklch(7% 0 0); --color-ink: oklch(96% 0 0); --color-ink-2: oklch(82% 0 0); --color-muted: oklch(68% 0 0);
+  --color-rule: oklch(30% 0 0); --color-rule-2: oklch(46% 0 0); --color-scrim: oklch(7% 0 0 / 0.72); --color-hover: oklch(96% 0 0 / 0.06); --color-focus: oklch(96% 0 0);
+  --color-icon-bg: oklch(18% 0 0);
+  --font-display: "Bodoni Moda", ui-serif, Georgia, serif; --font-body: "Onest", ui-sans-serif, system-ui, sans-serif; --font-poem: "Newsreader", ui-serif, Georgia, serif; --font-name: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-title: clamp(1.125rem, 0.6vw + 0.95rem, 1.375rem);
+  --text-section: clamp(1.75rem, 2.6vw + 0.9rem, 3.25rem);
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 112px;
+  --container: 1280px; --gutter: clamp(16px, 4vw, 56px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 140ms; --dur-short: 260ms;
+}
+:root[data-mode="paper"] {
+  color-scheme: light;
+  --color-bg: #ebe4d6; --color-rule: oklch(80% 0.02 80); --color-rule-2: oklch(60% 0.02 75); --color-scrim: oklch(91.6% 0.019 82 / 0.8);
+  --color-ink: oklch(19% 0.008 70); --color-ink-2: oklch(32% 0.01 70); --color-muted: oklch(46% 0.012 70);
+  --color-hover: oklch(19% 0.008 70 / 0.05); --color-focus: oklch(19% 0.008 70); --color-icon-bg: oklch(86% 0.02 80);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-ink); font: 400 var(--text-md)/1.6 var(--font-body); -webkit-font-smoothing: antialiased; text-transform: lowercase; }
+.mark, .verse, .reader__page h2, .plist h2 { text-transform: none; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.05; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: var(--space-md); top: -100px; z-index: 50; background: var(--color-ink); color: var(--color-bg); padding: var(--space-xs) var(--space-md); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* nav, same as the home page */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--color-scrim); backdrop-filter: blur(6px); }
+.nav .container { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: var(--space-md); }
+.mark { font-family: var(--font-name); font-weight: 500; font-size: var(--text-lg); text-decoration: none; }
+.nav__right { display: flex; align-items: center; gap: var(--space-lg); }
+.nav ul { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); font-weight: 500; }
+.nav ul a { text-decoration: none; color: var(--color-ink-2); transition: color var(--dur-micro) var(--ease-out); }
+.nav ul a:hover, .nav ul a[aria-current="page"] { color: var(--color-ink); }
+.daynight { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 64px; height: 44px; cursor: pointer; }
+.daynight canvas { width: 60px; height: 30px; display: block; }
+.daynight:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 520px) { .nav ul { gap: var(--space-sm); font-size: var(--text-xs); } .nav__right { gap: var(--space-xs); } }
+
+/* stardust behind the list: tiny dots that only move with scroll and the cursor (no click, no cursor star); the reader covers it, so a poem stays blank */
+#dust { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+body.reading #dust { visibility: hidden; }
+
+/* the list */
+.page { max-width: 44rem; margin-inline: auto; padding: var(--space-2xl) var(--gutter) var(--space-3xl); }
+.page h1 { text-transform: none; font-family: var(--font-name); font-weight: 500; font-size: var(--text-section); }
+.plist { list-style: none; margin: var(--space-xl) 0 0; padding: 0; border-top: 1px solid var(--color-rule); }
+.plist li { border-bottom: 1px solid var(--color-rule); }
+.plist a { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-sm); margin-inline: calc(var(--space-sm) * -1); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.plist a:hover { background: var(--color-hover); }
+.plist h2 { font-size: var(--text-title); }
+.plist a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.plist .first { display: block; margin-top: 2px; color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: none; }
+.thumb { width: 40px; height: 40px; border-radius: 4px; overflow: hidden; background: var(--color-icon-bg); display: grid; place-items: center; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.empty img { display: none; }
+.thumb.empty::after { content: ""; width: 14px; height: 18px; border: 1px solid var(--color-rule-2); border-radius: 2px; }
+
+/* Notion-style header: the banner, with the icon sitting on its lower edge */
+.nhead { position: relative; margin-bottom: calc(16% + var(--space-md)); }
+.nhead__banner { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center; background: var(--color-icon-bg); }
+.nhead__icon { position: absolute; left: 8.7%; bottom: -32%; width: 32%; aspect-ratio: 1; height: auto; border-radius: 3px; object-fit: cover; object-position: center; background: var(--color-icon-bg); }
+.nhead.no-banner .nhead__banner { display: none; }
+.nhead.no-banner { margin-bottom: var(--space-md); }
+.nhead.no-banner .nhead__icon { position: static; width: 88px; }
+.nhead.no-icon .nhead__icon { display: none; }
+.nhead.no-icon:not(.no-banner) { margin-bottom: var(--space-md); }
+.nhead.no-banner.no-icon { display: none; }
+
+/* reader */
+.reader { position: fixed; inset: 0; z-index: 40; background: var(--color-bg); display: flex; flex-direction: column; }
+.reader:not([hidden]) { display: flex; }
+.reader[hidden] { display: none; }
+.reader__bar { flex: none; background: var(--color-bg); border-bottom: 1px solid var(--color-rule); }
+.reader__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.reader__bar .container { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: var(--space-md); }
+.reader__page { max-width: 44rem; margin-inline: auto; padding: var(--space-xl) var(--gutter) 160px; display: grid; gap: var(--space-lg); }
+.reader__page h2 { font-size: var(--text-section); }
+.verse { font-size: clamp(1.0625rem, 0.4vw + 1rem, 1.25rem); line-height: 1.75; display: grid; gap: 1.4em; color: var(--color-ink-2); }
+.verse .pre { white-space: pre-wrap; }
+.verse span[dir="auto"] { display: block; text-align: start; }
+.verse span[dir="auto"] + br { display: none; }
+.verse, .plist .first { font-family: var(--font-poem); }
+.reader__page h2, .plist h2 { font-family: var(--font-poem); font-weight: 600; letter-spacing: -0.005em; }
+.duet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--space-md); }
+/* the two voices start at opposite edges and drift toward the middle, line by line, until they meet */
+.duet .l { padding-left: calc(var(--t, 0) * 26%); }
+.duet .r { font-style: italic; color: var(--color-muted); text-align: right; padding-right: calc(var(--t, 0) * 26%); }
+.duet .l.join { padding: 0; text-align: right; }
+.duet .r.join { padding: 0; text-align: left; margin-left: calc(-1 * var(--space-md)); }
+.duet .gap { grid-column: 1 / -1; height: 1.4em; }
+.closing { text-align: center; color: var(--color-ink); }
+body.reading { overflow: hidden; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-lg); border: 1px solid var(--color-ink); border-radius: 0; font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer; background: transparent; color: var(--color-ink); text-transform: lowercase; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-ink); color: var(--color-bg); }
+.btn:active { transform: translateY(1px); }
+.sq { width: 44px; height: 44px; display: inline-grid; place-items: center; background: var(--color-scrim); color: var(--color-ink); border: 1px solid var(--color-rule-2); border-radius: 0; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.sq + .sq { border-left: 0; }
+.sq:hover { background: var(--color-ink); color: var(--color-bg); border-color: var(--color-ink); }
+.sq:active { transform: translateY(1px); }
+.sq svg { width: 16px; height: 16px; }
+.foot { border-top: 1px solid var(--color-rule); }
+.foot .container { display: flex; justify-content: space-between; padding-block: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); }
+.foot .name { font-family: var(--font-name); text-transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<a class="skip" href="#poems">Skip to the poems</a>
+<header class="nav">
+  <div class="container">
+    <a class="mark" href="index.html" aria-label="Aman Kazi, home">Aman K</a>
+    <div class="nav__right"><nav aria-label="Main"><ul>
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="poetry.html" aria-current="page">Poetry</a></li>
+      <li><a href="index.html#about">Experience</a></li>
+    </ul></nav>
+    <button class="daynight" id="skyswitch" type="button" role="switch" aria-checked="true" aria-label="night sky"><canvas width="120" height="60"></canvas></button></div>
+  </div>
+</header>
+
+<main class="page" id="poems">
+  <h1>Poetry</h1>
+  <ul class="plist" id="plist"></ul>
+  <noscript><p>The poems need JavaScript to open.</p></noscript>
+</main>
+<footer class="foot"><div class="container"><span class="name">Aman Kazi</span><span>2026</span></div></footer>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title" hidden>
+  <div class="reader__bar"><div class="container">
+    <button class="btn" id="r-close" type="button">All poems</button>
+    <div>
+      <button class="sq" id="r-prev" type="button" aria-label="Previous poem"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M10 3 5 8l5 5"/></svg></button><button class="sq" id="r-next" type="button" aria-label="Next poem"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+  </div></div>
+  <div class="reader__scroll" id="r-scroll"><article class="reader__page" id="r-page"></article></div>
+</div>
+
+<script src="poems.js"></script>
+<script>
+{
+  const P = window.POEMS, H = window.POEM;
+  /* the list, in the order the poems sit on the Notion board */
+  document.getElementById('plist').innerHTML = P.map((p) => `<li><a href="#${p.id}"><span class="thumb"><img src="${p.icon}" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></span><span><h2${p.lang === 'ar' ? ' lang="ar" dir="rtl"' : ''}>${H.esc(p.title)}</h2><span class="first"${p.lang === 'ar' ? ' lang="ar" dir="rtl"' : ''}>${H.esc(H.firstLine(p))}</span></span></a></li>`).join('');
+
+  /* the reader opens on #<poem id> and walks the whole list */
+  const reader = document.getElementById('reader'), page = document.getElementById('r-page');
+  let lastFocus = null;
+  const show = () => {
+    const id = location.hash.slice(1), i = P.findIndex((p) => p.id === id);
+    if (i < 0) { if (!reader.hidden) { reader.hidden = true; document.body.classList.remove('reading'); lastFocus?.focus(); } return; }
+    page.innerHTML = H.head(P[i]) + H.body(P[i]);
+    reader.dataset.i = i;
+    if (reader.hidden) { lastFocus = document.activeElement; reader.hidden = false; document.body.classList.add('reading'); }
+    document.getElementById('r-scroll').scrollTop = 0; document.getElementById('r-close').focus();
+  };
+  const step = (d) => { location.hash = P[(Number(reader.dataset.i) + d + P.length) % P.length].id; };
+  const close = () => { history.pushState('', '', location.pathname); show(); };
+  document.getElementById('r-close').addEventListener('click', close);
+  document.getElementById('r-prev').addEventListener('click', () => step(-1));
+  document.getElementById('r-next').addEventListener('click', () => step(1));
+  reader.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  addEventListener('hashchange', show); show();
+
+  /* day and night switch, drawn in dots, shared with the home page through localStorage */
+  const sw = document.getElementById('skyswitch'), root = document.documentElement, cv = sw.querySelector('canvas'), cx = cv.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let night = root.dataset.mode !== 'paper', knob = night ? 1 : 0, anim = 0;
+  const dot = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, 6.2832); cx.fill(); };
+  const draw = () => {
+    const ink = getComputedStyle(root).getPropertyValue('--color-ink').trim();
+    cx.clearRect(0, 0, 120, 60); cx.fillStyle = ink;
+    for (let i = 0; i < 44; i++) { const t = i / 44 * 6.2832, x = 60 + Math.cos(t) * 40, y = 30 + Math.sin(t) * 20; dot(Math.max(30, Math.min(90, x)) + (x > 90 ? (x - 90) * 0.75 : x < 30 ? (x - 30) * 0.75 : 0), y, 1.1); }
+    const k = knob * knob * (3 - 2 * knob), kx = 38 + k * 44;
+    cx.globalAlpha = k; [[30, 22], [40, 36], [52, 26], [26, 33]].forEach(([x, y], i) => dot(x, y, i % 2 ? 1.1 : 1.6));
+    cx.globalAlpha = 1 - k; [[72, 26], [78, 24], [84, 27], [76, 30], [82, 31], [88, 30]].forEach(([x, y]) => dot(x, y, 1.5));
+    cx.globalAlpha = 1;
+    for (let yy = -11; yy <= 11; yy += 2.6) for (let xx = -11; xx <= 11; xx += 2.6) {
+      const r = Math.hypot(xx, yy), moon = r < 10.5 && Math.hypot(xx - 5, yy + 4) > 8.5, sun = r < 5.6;
+      const on = moon * k + sun * (1 - k); if (on > 0.05) { cx.globalAlpha = on; dot(kx + xx, 30 + yy, 1.15); }
+    }
+    for (let i = 0; i < 8; i++) { const t = i / 8 * 6.2832; cx.globalAlpha = 1 - k; dot(kx + Math.cos(t) * 9.5, 30 + Math.sin(t) * 9.5, 1.3); }
+    cx.globalAlpha = 1;
+  };
+  const tick = () => { const goal = night ? 1 : 0; knob += (goal - knob) * 0.18; if (Math.abs(goal - knob) < 0.01) { knob = goal; anim = 0; draw(); return; } draw(); anim = requestAnimationFrame(tick); };
+  const label = () => { sw.setAttribute('aria-checked', String(night)); sw.setAttribute('aria-label', night ? 'night sky' : 'day sky'); };
+  label(); draw();
+  sw.addEventListener('click', () => {
+    night = !night;
+    if (night) delete root.dataset.mode; else root.dataset.mode = 'paper';
+    try { localStorage.setItem('sky', night ? 'night' : 'paper'); } catch (e) {}
+    label(); cancelAnimationFrame(anim); if (calm) { knob = night ? 1 : 0; draw(); } else tick();
+  });
+}
+</script>
+<script>
+/* stardust: ~170 tiny dots at different depths. Scroll slides them past at depth-based speeds; the cursor tilts them
+   a little and nudges nearby ones aside. Nothing moves on its own, and there is no click handling. */
+(() => {
+  const cv = document.getElementById('dust'), ctx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, dots = [];
+  const mouse = { x: -9999, y: -9999, nx: 0, ny: 0 }, cur = { sy: scrollY, nx: 0, ny: 0 };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const build = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const n = Math.round(Math.min(220, Math.max(90, W * H / 6500)));
+    dots = Array.from({ length: n }, () => { const z = Math.random() ** 1.6; return { x: Math.random() * W, y: Math.random() * H, z, r: 0.45 + z * 0.85, a: 0.22 + z * 0.55, px: 0, py: 0 }; });
+  };
+  const ink = () => document.documentElement.dataset.mode === 'paper' ? '30,26,22' : '255,255,255';
+  const wrap = (v, m) => ((v % m) + m) % m;
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const c = ink(), R = 110;
+    for (const d of dots) {
+      let x = d.x + cur.nx * 26 * d.z, y = wrap(d.y - cur.sy * (0.06 + d.z * 0.22), H);
+      const dx = x - mouse.x, dy = y - mouse.y, dist = Math.hypot(dx, dy);
+      const tx = dist < R && dist > 0.1 ? (dx / dist) * (1 - dist / R) * 22 * (0.4 + d.z) : 0;
+      const ty = dist < R && dist > 0.1 ? (dy / dist) * (1 - dist / R) * 22 * (0.4 + d.z) : 0;
+      d.px += (tx - d.px) * 0.12; d.py += (ty - d.py) * 0.12;
+      x = wrap(x + d.px, W); y = wrap(y + d.py + cur.ny * 16 * d.z, H);
+      ctx.fillStyle = `rgba(${c},${d.a})`; ctx.beginPath(); ctx.arc(x, y, d.r, 0, 6.2832); ctx.fill();
+    }
+  };
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    if (document.body.classList.contains('reading')) return;
+    const sy = scrollY; cur.sy += (sy - cur.sy) * 0.14; cur.nx += (mouse.nx - cur.nx) * 0.08; cur.ny += (mouse.ny - cur.ny) * 0.08;
+    draw();
+    const moving = Math.abs(sy - cur.sy) > 0.3 || Math.abs(mouse.nx - cur.nx) > 0.002 || Math.abs(mouse.ny - cur.ny) > 0.002 || dots.some((d) => Math.abs(d.px) > 0.2 || Math.abs(d.py) > 0.2);
+    if (moving) raf = requestAnimationFrame(tick);
+  };
+  const wake = () => { if (!still && !raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.nx = e.clientX / W - 0.5; mouse.ny = e.clientY / H - 0.5; wake(); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; mouse.nx = mouse.ny = 0; wake(); });
+  addEventListener('resize', () => { build(); cur.sy = scrollY; draw(); });
+  new MutationObserver(() => { cur.sy = scrollY; draw(); wake(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+  build(); cur.sy = scrollY; draw();
+})();
+</script>
+</body>
+</html>

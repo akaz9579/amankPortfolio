@@ -1,0 +1,5 @@
+.DS_Store
+.vercel
+.claude/settings.local.json
+.hallmark/
+font-picker.html
