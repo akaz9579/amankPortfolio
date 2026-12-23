@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.amankazi.me"
+        }
+      ],
+      "destination": "https://amankazi.me/:path*",
+      "permanent": true
+    }
+  ]
+}
